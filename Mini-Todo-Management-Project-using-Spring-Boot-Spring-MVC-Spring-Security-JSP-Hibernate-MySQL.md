@@ -612,6 +612,14 @@ spring.jpa.hibernate.ddl-auto = update
 	});
 </script>
 
+
+<div class="footer">
+	Fixed Footer
+	<h1>
+		<a href="http://www.javaguides.net/p/spring-boot-tutorial.html">
+			Spring Boot Tutorial</a>
+	</h1>
+</div>
 </body>
 </html>
 ```
@@ -628,9 +636,23 @@ spring.jpa.hibernate.ddl-auto = update
 <link href="webjars/bootstrap/3.3.6/css/bootstrap.min.css"
 	rel="stylesheet">
 
+<style>
+.footer {
+	position: fixed;
+	left: 0;
+	bottom: 0;
+	width: 100%;
+	background-color: black;
+	color: white;
+	height: 100px;
+	text-align: center;
+}
+</style>
+
 </head>
 
 <body>
+
 ```
 ### navigation.jspf View
 ```jsp

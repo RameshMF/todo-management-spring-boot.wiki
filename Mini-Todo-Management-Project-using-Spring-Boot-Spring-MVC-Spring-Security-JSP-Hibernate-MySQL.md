@@ -20,6 +20,11 @@ You can implement the following features to this Todo Management project(take th
 - Exception handling
 - Validation
 
+Table of contents
+
+
+
+
 
 ## 2. What we’ll build
 We will develop step by step Spring MVC Todo management web application using spring boot, spring MVC, Spring security, JPA, JSP, and MySQL.
@@ -599,7 +604,26 @@ spring.jpa.hibernate.ddl-auto = update
 ## Common JSP page fragments - footer.jspf, header.jspf and navigation.jspf
 ### footer.jspf View
 ```jsp
+<script src="webjars/jquery/1.9.1/jquery.min.js"></script>
+<script src="webjars/bootstrap/3.3.6/js/bootstrap.min.js"></script>
+<script
+	src="webjars/bootstrap-datepicker/1.0.1/js/bootstrap-datepicker.js"></script>
+<script>
+	$('#targetDate').datepicker({
+		format : 'dd/mm/yyyy'
+	});
+</script>
 
+
+<div class="footer">
+	Fixed Footer
+	<h1>
+		<a href="http://www.javaguides.net/p/spring-boot-tutorial.html">
+			Spring Boot Tutorial</a>
+	</h1>
+</div>
+</body>
+</html>
 ```
 ### header.jspf
 ```jsp

@@ -1,6 +1,6 @@
 In this article, we will learn how to develop Spring MVC Todo Management web application using Spring Boot, Spring MVC, Spring Security, JSP, JPA and MySQL as a database.
 
-This article is mainly for beginners to learn how to develop Spring MVC web applications step by step using Spring Boot.
+This mini project is mainly for beginners to learn how to develop Spring MVC web applications step by step using Spring Boot.
 
 The following features are implemented in this mini todo management project.
 - Create Todo
@@ -13,11 +13,13 @@ The following features are implemented in this mini todo management project.
 - JSP as view and common header, footer, and navigation bar.
 - Custom error page mapping
 
-You can implement following features to this Todo Management project.
+You can implement the following features to this Todo Management project(take this is an exercise)
+- Finish Todo feature (add finish button and save status against each record in a database)
 - logging
 - Role based spring security
 - Exception handling
 - Validation
+
 
 ## 2. What we’ll build
 We will develop step by step Spring MVC Todo management web application using spring boot, spring MVC, Spring security, JPA, JSP, and MySQL.
@@ -184,59 +186,59 @@ import javax.validation.constraints.Size;
 @Table(name = "todos")
 public class Todo {
 
-	@Id
-	@GeneratedValue(strategy = GenerationType.AUTO)
-	private long id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    private long id;
 
-	private String userName;
+    private String userName;
 
-	@Size(min = 10, message = "Enter at least 10 Characters...")
-	private String description;
+    @Size(min = 10, message = "Enter at least 10 Characters...")
+    private String description;
 
-	private Date targetDate;
-	
-	public Todo() {
-		super();
-	}
+    private Date targetDate;
 
-	public Todo(String user, String desc, Date targetDate, boolean isDone) {
-		super();
-		this.userName = user;
-		this.description = desc;
-		this.targetDate = targetDate;
-	}
+    public Todo() {
+        super();
+    }
 
-	public long getId() {
-		return id;
-	}
+    public Todo(String user, String desc, Date targetDate, boolean isDone) {
+        super();
+        this.userName = user;
+        this.description = desc;
+        this.targetDate = targetDate;
+    }
 
-	public void setId(long id) {
-		this.id = id;
-	}
+    public long getId() {
+        return id;
+    }
 
-	public String getUserName() {
-		return userName;
-	}
+    public void setId(long id) {
+        this.id = id;
+    }
 
-	public void setUserName(String userName) {
-		this.userName = userName;
-	}
+    public String getUserName() {
+        return userName;
+    }
 
-	public String getDescription() {
-		return description;
-	}
+    public void setUserName(String userName) {
+        this.userName = userName;
+    }
 
-	public void setDescription(String description) {
-		this.description = description;
-	}
+    public String getDescription() {
+        return description;
+    }
 
-	public Date getTargetDate() {
-		return targetDate;
-	}
+    public void setDescription(String description) {
+        this.description = description;
+    }
 
-	public void setTargetDate(Date targetDate) {
-		this.targetDate = targetDate;
-	}
+    public Date getTargetDate() {
+        return targetDate;
+    }
+
+    public void setTargetDate(Date targetDate) {
+        this.targetDate = targetDate;
+    }
 }
 ```
 Next, create the Spring Data JPA repository for the Todo entity.
@@ -250,8 +252,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import net.guides.springboot.todomanagement.model.Todo;
 
-public interface TodoRepository extends JpaRepository<Todo, Long>{
-	List<Todo> findByUserName(String user);
+public interface TodoRepository extends JpaRepository < Todo, Long > {
+    List < Todo > findByUserName(String user);
 }
 ```
 ## Spring Security Configuration - SecurityConfiguration.java
@@ -399,7 +401,7 @@ public class TodoController {
 }
 ```
 ## Controller Layer - WelcomeController.java
-after user successfully athenticated will navigates to wellcome page and this request handled by this WelcomeController Class.
+after a user successfully authenticated will navigates to welcome page and this request handled by this WelcomeController Class.
 ```java
 package net.guides.springboot.todomanagement.controller;
 
@@ -413,22 +415,22 @@ import org.springframework.web.bind.annotation.RequestMethod;
 @Controller
 public class WelcomeController {
 
-	@RequestMapping(value = "/", method = RequestMethod.GET)
-	public String showWelcomePage(ModelMap model) {
-		model.put("name", getLoggedinUserName());
-		return "welcome";
-	}
+    @RequestMapping(value = "/", method = RequestMethod.GET)
+    public String showWelcomePage(ModelMap model) {
+        model.put("name", getLoggedinUserName());
+        return "welcome";
+    }
 
-	private String getLoggedinUserName() {
-		Object principal = SecurityContextHolder.getContext()
-				.getAuthentication().getPrincipal();
-		
-		if (principal instanceof UserDetails) {
-			return ((UserDetails) principal).getUsername();
-		}
-		
-		return principal.toString();
-	}
+    private String getLoggedinUserName() {
+        Object principal = SecurityContextHolder.getContext()
+            .getAuthentication().getPrincipal();
+
+        if (principal instanceof UserDetails) {
+            return ((UserDetails) principal).getUsername();
+        }
+
+        return principal.toString();
+    }
 
 }
 ```
@@ -445,18 +447,17 @@ import org.springframework.web.servlet.ModelAndView;
 
 @Controller("error")
 public class ErrorController {
-	
-	@ExceptionHandler(Exception.class)
-	public ModelAndView handleException
-		(HttpServletRequest request, Exception ex){
-		ModelAndView mv = new ModelAndView();
 
-		mv.addObject("exception", ex.getLocalizedMessage());
-		mv.addObject("url", request.getRequestURL());
-		
-		mv.setViewName("error");
-		return mv;
-	}
+    @ExceptionHandler(Exception.class)
+    public ModelAndView handleException(HttpServletRequest request, Exception ex) {
+        ModelAndView mv = new ModelAndView();
+
+        mv.addObject("exception", ex.getLocalizedMessage());
+        mv.addObject("url", request.getRequestURL());
+
+        mv.setViewName("error");
+        return mv;
+    }
 
 }
 ```
@@ -478,20 +479,20 @@ import org.springframework.web.bind.annotation.RequestMethod;
 @Controller
 public class LogoutController {
 
-	@RequestMapping(value = "/logout", method = RequestMethod.GET)
-	public String logout(HttpServletRequest request,
-			HttpServletResponse response) {
-		
-		Authentication authentication = SecurityContextHolder.getContext()
-				.getAuthentication();
-		
-		if (authentication != null) {
-			new SecurityContextLogoutHandler().logout(request, response,
-					authentication);
-		}
+    @RequestMapping(value = "/logout", method = RequestMethod.GET)
+    public String logout(HttpServletRequest request,
+        HttpServletResponse response) {
 
-		return "redirect:/";
-	}
+        Authentication authentication = SecurityContextHolder.getContext()
+            .getAuthentication();
+
+        if (authentication != null) {
+            new SecurityContextLogoutHandler().logout(request, response,
+                authentication);
+        }
+
+        return "redirect:/";
+    }
 }
 ```
 ## Service Layer - ITodoService.java
@@ -508,18 +509,17 @@ import net.guides.springboot.todomanagement.model.Todo;
 
 public interface ITodoService {
 
-	List<Todo> getTodosByUser(String user);
+    List < Todo > getTodosByUser(String user);
 
-	Optional<Todo> getTodoById(long id);
+    Optional < Todo > getTodoById(long id);
 
-	void updateTodo(Todo todo);
+    void updateTodo(Todo todo);
 
-	void addTodo(String name, String desc, Date targetDate, boolean isDone);
+    void addTodo(String name, String desc, Date targetDate, boolean isDone);
 
-	void deleteTodo(long id);
-	
-	void saveTodo(Todo todo);
+    void deleteTodo(long id);
 
+    void saveTodo(Todo todo);
 }
 ```
 ## Service Layer - TodoService.java
@@ -539,41 +539,41 @@ import net.guides.springboot.todomanagement.repository.TodoRepository;
 @Service
 public class TodoService implements ITodoService {
 
-	@Autowired
-	private TodoRepository todoRepository;
+    @Autowired
+    private TodoRepository todoRepository;
 
-	@Override
-	public List<Todo> getTodosByUser(String user) {
-		return todoRepository.findByUserName(user);
-	}
+    @Override
+    public List < Todo > getTodosByUser(String user) {
+        return todoRepository.findByUserName(user);
+    }
 
-	@Override
-	public Optional<Todo> getTodoById(long id) {
-		return todoRepository.findById(id);
-	}
+    @Override
+    public Optional < Todo > getTodoById(long id) {
+        return todoRepository.findById(id);
+    }
 
-	@Override
-	public void updateTodo(Todo todo) {
-		todoRepository.save(todo);
-	}
+    @Override
+    public void updateTodo(Todo todo) {
+        todoRepository.save(todo);
+    }
 
-	@Override
-	public void addTodo(String name, String desc, Date targetDate, boolean isDone) {
-		todoRepository.save(new Todo(name, desc, targetDate, isDone));
-	}
+    @Override
+    public void addTodo(String name, String desc, Date targetDate, boolean isDone) {
+        todoRepository.save(new Todo(name, desc, targetDate, isDone));
+    }
 
-	@Override
-	public void deleteTodo(long id) {
-		Optional<Todo> todo = todoRepository.findById(id);
-		if (todo.isPresent()) {
-			todoRepository.delete(todo.get());
-		}
-	}
+    @Override
+    public void deleteTodo(long id) {
+        Optional < Todo > todo = todoRepository.findById(id);
+        if (todo.isPresent()) {
+            todoRepository.delete(todo.get());
+        }
+    }
 
-	@Override
-	public void saveTodo(Todo todo) {
-		todoRepository.save(todo);
-	}
+    @Override
+    public void saveTodo(Todo todo) {
+        todoRepository.save(todo);
+    }
 }
 ```
 ## Configuring MySQL Database and JSP View Resolver
@@ -599,26 +599,7 @@ spring.jpa.hibernate.ddl-auto = update
 ## Common JSP page fragments - footer.jspf, header.jspf and navigation.jspf
 ### footer.jspf View
 ```jsp
-<script src="webjars/jquery/1.9.1/jquery.min.js"></script>
-<script src="webjars/bootstrap/3.3.6/js/bootstrap.min.js"></script>
-<script
-	src="webjars/bootstrap-datepicker/1.0.1/js/bootstrap-datepicker.js"></script>
-<script>
-	$('#targetDate').datepicker({
-		format : 'dd/mm/yyyy'
-	});
-</script>
 
-
-<div class="footer">
-	Fixed Footer
-	<h1>
-		<a href="http://www.javaguides.net/p/spring-boot-tutorial.html">
-			Spring Boot Tutorial</a>
-	</h1>
-</div>
-</body>
-</html>
 ```
 ### header.jspf
 ```jsp
@@ -773,3 +754,43 @@ An exception occurred! Please contact Support!
 </div>
 <%@ include file="common/footer.jspf"%>
 ```
+## Running the Application
+We have successfully developed Mini Todo Management web application. Now it's time to deploy our application in servlet container(embedded tomcat).
+Two ways we can start the standalone Spring boot application.
+1.  From root directory of the application and type the following command to run it -
+```
+$ mvn spring-boot:run
+```
+2. From your IDE, run the TodoManagementSpringBoot2Application.main() method as a standalone Java class that will start the embedded Tomcat server on port 8080 and point the browser to http://localhost:8080/.
+
+## Demo
+
+### 1. Login Page
+URL : http://localhost:8080/login
+
+Username: admin
+
+Password: admin
+
+
+diagram here
+
+After successfully used logged in navigate to a home page.
+
+### 2. Home Page
+
+diagram here
+
+### 3. List Todos
+URL: http://localhost:8080/list-todos
+
+diagram here
+### 4. Create Todo
+URL: http://localhost:8080/add-todo
+
+### 5. Update Todo
+URL: http://localhost:8080/update-todo?id=28
+
+### 6. Logout Page
+URL: http://localhost:8080/login?logout
+

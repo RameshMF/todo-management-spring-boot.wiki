@@ -158,8 +158,6 @@ diagram here
 			</plugin>
 		</plugins>
 	</build>
-
-
 </project>
 ```
 Note that we have used Spring Data JPA starter to talk to MySQL database.
@@ -268,22 +266,22 @@ import org.springframework.security.config.annotation.web.configuration.WebSecur
 import org.springframework.security.crypto.password.NoOpPasswordEncoder;
 
 @Configuration
-public class SecurityConfiguration extends WebSecurityConfigurerAdapter{
-	@Autowired
+public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
+    @Autowired
     public void configureGlobalSecurity(AuthenticationManagerBuilder auth)
-            throws Exception {
+    throws Exception {
         auth.inMemoryAuthentication()
             .passwordEncoder(NoOpPasswordEncoder.getInstance())
-        		.withUser("admin").password("admin")
-                .roles("USER", "ADMIN");
+            .withUser("admin").password("admin")
+            .roles("USER", "ADMIN");
     }
-	
-	@Override
+
+    @Override
     protected void configure(HttpSecurity http) throws Exception {
         http.authorizeRequests().antMatchers("/login", "/h2-console/**").permitAll()
-                .antMatchers("/", "/*todo*/**").access("hasRole('USER')").and()
-                .formLogin();
-        
+            .antMatchers("/", "/*todo*/**").access("hasRole('USER')").and()
+            .formLogin();
+
         http.csrf().disable();
         http.headers().frameOptions().disable();
     }
@@ -327,77 +325,77 @@ import net.guides.springboot.todomanagement.service.ITodoService;
 @Controller
 public class TodoController {
 
-	@Autowired
-	private ITodoService todoService;
+    @Autowired
+    private ITodoService todoService;
 
-	@InitBinder
-	public void initBinder(WebDataBinder binder) {
-		// Date - dd/MM/yyyy
-		SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
-		binder.registerCustomEditor(Date.class, new CustomDateEditor(dateFormat, false));
-	}
+    @InitBinder
+    public void initBinder(WebDataBinder binder) {
+        // Date - dd/MM/yyyy
+        SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
+        binder.registerCustomEditor(Date.class, new CustomDateEditor(dateFormat, false));
+    }
 
-	@RequestMapping(value = "/list-todos", method = RequestMethod.GET)
-	public String showTodos(ModelMap model) {
-		String name = getLoggedInUserName(model);
-		model.put("todos", todoService.getTodosByUser(name));
-		// model.put("todos", service.retrieveTodos(name));
-		return "list-todos";
-	}
+    @RequestMapping(value = "/list-todos", method = RequestMethod.GET)
+    public String showTodos(ModelMap model) {
+        String name = getLoggedInUserName(model);
+        model.put("todos", todoService.getTodosByUser(name));
+        // model.put("todos", service.retrieveTodos(name));
+        return "list-todos";
+    }
 
-	private String getLoggedInUserName(ModelMap model) {
-		Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+    private String getLoggedInUserName(ModelMap model) {
+        Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
 
-		if (principal instanceof UserDetails) {
-			return ((UserDetails) principal).getUsername();
-		}
+        if (principal instanceof UserDetails) {
+            return ((UserDetails) principal).getUsername();
+        }
 
-		return principal.toString();
-	}
+        return principal.toString();
+    }
 
-	@RequestMapping(value = "/add-todo", method = RequestMethod.GET)
-	public String showAddTodoPage(ModelMap model) {
-		model.addAttribute("todo", new Todo());
-		return "todo";
-	}
+    @RequestMapping(value = "/add-todo", method = RequestMethod.GET)
+    public String showAddTodoPage(ModelMap model) {
+        model.addAttribute("todo", new Todo());
+        return "todo";
+    }
 
-	@RequestMapping(value = "/delete-todo", method = RequestMethod.GET)
-	public String deleteTodo(@RequestParam long id) {
-		todoService.deleteTodo(id);
-		// service.deleteTodo(id);
-		return "redirect:/list-todos";
-	}
+    @RequestMapping(value = "/delete-todo", method = RequestMethod.GET)
+    public String deleteTodo(@RequestParam long id) {
+        todoService.deleteTodo(id);
+        // service.deleteTodo(id);
+        return "redirect:/list-todos";
+    }
 
-	@RequestMapping(value = "/update-todo", method = RequestMethod.GET)
-	public String showUpdateTodoPage(@RequestParam long id, ModelMap model) {
-		Todo todo = todoService.getTodoById(id).get();
-		model.put("todo", todo);
-		return "todo";
-	}
+    @RequestMapping(value = "/update-todo", method = RequestMethod.GET)
+    public String showUpdateTodoPage(@RequestParam long id, ModelMap model) {
+        Todo todo = todoService.getTodoById(id).get();
+        model.put("todo", todo);
+        return "todo";
+    }
 
-	@RequestMapping(value = "/update-todo", method = RequestMethod.POST)
-	public String updateTodo(ModelMap model, @Valid Todo todo, BindingResult result) {
+    @RequestMapping(value = "/update-todo", method = RequestMethod.POST)
+    public String updateTodo(ModelMap model, @Valid Todo todo, BindingResult result) {
 
-		if (result.hasErrors()) {
-			return "todo";
-		}
+        if (result.hasErrors()) {
+            return "todo";
+        }
 
-		todo.setUserName(getLoggedInUserName(model));
-		todoService.updateTodo(todo);
-		return "redirect:/list-todos";
-	}
+        todo.setUserName(getLoggedInUserName(model));
+        todoService.updateTodo(todo);
+        return "redirect:/list-todos";
+    }
 
-	@RequestMapping(value = "/add-todo", method = RequestMethod.POST)
-	public String addTodo(ModelMap model, @Valid Todo todo, BindingResult result) {
+    @RequestMapping(value = "/add-todo", method = RequestMethod.POST)
+    public String addTodo(ModelMap model, @Valid Todo todo, BindingResult result) {
 
-		if (result.hasErrors()) {
-			return "todo";
-		}
+        if (result.hasErrors()) {
+            return "todo";
+        }
 
-		todo.setUserName(getLoggedInUserName(model));
-		todoService.saveTodo(todo);
-		return "redirect:/list-todos";
-	}
+        todo.setUserName(getLoggedInUserName(model));
+        todoService.saveTodo(todo);
+        return "redirect:/list-todos";
+    }
 }
 ```
 ## Controller Layer - WelcomeController.java
